@@ -1,3 +1,92 @@
-theme: jekyll-theme-minimal
+# ---------------------------------------------------------------------------
+# Site identity
+# ---------------------------------------------------------------------------
 title: modernmod.net
 description: stuff about stuff that interests me.
+author: alpentrekr
+lang: en-US
+timezone: UTC
+
+# Absolute URL for canonical links, og: tags and the feed.
+# Keep this in sync with the CNAME file.
+url: "https://modernmod.net"
+
+# ---------------------------------------------------------------------------
+# Theme + plugins (all on GitHub Pages' supported list)
+# ---------------------------------------------------------------------------
+theme: jekyll-theme-minimal
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+# ---------------------------------------------------------------------------
+# NAVIGATION
+#
+# Rendered at the top of every page by _layouts/default.html.
+# Each entry points at a folder's index page:  url /building/ -> building/index.md
+#
+# To add a section:
+#   1. mkdir mysection/  and  add mysection/index.md (copy an existing one)
+#   2. add a line here:  - title: Mysection / url: /mysection/
+# ---------------------------------------------------------------------------
+navigation:
+  - title: Home
+    url: /
+  - title: Building
+    url: /building/
+  - title: Health
+    url: /health/
+  - title: Misc
+    url: /misc/
+
+# ---------------------------------------------------------------------------
+# Front matter defaults
+# ---------------------------------------------------------------------------
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      author: alpentrekr
+  # Force every file dropped into a section folder to use the site layout,
+  # so the navigation appears on it even without front matter.
+  - scope:
+      path: "building"
+    values:
+      layout: default
+      section: building
+  - scope:
+      path: "health"
+    values:
+      layout: default
+      section: health
+  - scope:
+      path: "misc"
+    values:
+      layout: default
+      section: misc
+
+# ---------------------------------------------------------------------------
+# Markdown
+# ---------------------------------------------------------------------------
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+  hard_wrap: false
+  syntax_highlighter: rouge
+
+# ---------------------------------------------------------------------------
+# Keep build/dev files out of the published site
+# ---------------------------------------------------------------------------
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - tools
+  - README.md
+  - .gitignore
+  - .github

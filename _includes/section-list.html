@@ -1,0 +1,45 @@
+{%- comment -%}
+  Lists everything published under a section folder.
+
+  Usage:  {% include section-list.html section="building" %}
+
+  Picks up:
+    - Markdown/HTML pages in the folder and its subfolders -> site.pages
+    - Raw files copied verbatim (html, pdf, csv, images)   -> site.static_files
+
+  The section's own index page is left out of its listing.
+{%- endcomment -%}
+
+{%- assign prefix = include.section | prepend: "/" | append: "/" -%}
+{%- assign current = page.url -%}
+
+{%- capture docs_html -%}
+  {%- for p in site.pages -%}
+    {%- if p.url contains prefix and p.url != current -%}
+      <li>
+        <a href="{{ p.url | relative_url }}">{{ p.title | default: p.url }}</a>
+        {%- if p.description %}<small>{{ p.description }}</small>{% endif -%}
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- capture files_html -%}
+  {%- for f in site.static_files -%}
+    {%- if f.path contains prefix -%}
+      <li>
+        <a href="{{ f.path | relative_url }}">{{ f.name }}</a>
+        <small>file</small>
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if docs_html != "" or files_html != "" -%}
+<ul class="page-list">
+{{ docs_html }}
+{{ files_html }}
+</ul>
+{%- else -%}
+<p class="empty">Nothing published in this section yet.</p>
+{%- endif -%}
