@@ -45,6 +45,12 @@ navigation:
 # Front matter defaults
 # ---------------------------------------------------------------------------
 defaults:
+  # Catch-all: any page gets the site shell (and therefore the navigation),
+  # even with no front matter at all. Later scopes below override this.
+  - scope:
+      path: ""
+    values:
+      layout: default
   - scope:
       path: ""
       type: posts

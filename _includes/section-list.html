@@ -26,12 +26,20 @@
 
 {%- capture files_html -%}
   {%- for f in site.static_files -%}
-    {%- if f.path contains prefix -%}
+    {%- comment -%}
+      Skip markdown: with jekyll-optional-front-matter enabled (a GitHub Pages
+      default) those are rendered as pages and already listed above. Listing
+      them here too would show a dead "file.md" link next to the real page.
+    {%- endcomment -%}
+    {%- assign fp = f.path | downcase -%}
+    {%- unless f.extname == ".md" or f.extname == ".markdown" -%}
+      {%- if f.path contains prefix -%}
       <li>
         <a href="{{ f.path | relative_url }}">{{ f.name }}</a>
         <small>file</small>
       </li>
-    {%- endif -%}
+      {%- endif -%}
+    {%- endunless -%}
   {%- endfor -%}
 {%- endcapture -%}
 

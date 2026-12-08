@@ -57,7 +57,11 @@ is_full_html() { grep -qiE '<!doctype html|<html[ >]' "$1" 2>/dev/null; }
 
 case "$EXT" in
   md|markdown)
-    [ -n "$TITLE" ] || TITLE="$BASE"
+    # Title precedence: explicit arg > first "# heading" in the file > filename
+    if [ -z "$TITLE" ]; then
+      HEAD="$(grep -m1 -E '^#[[:space:]]+' "$SRC" | sed -E 's/^#[[:space:]]+//' | tr -d '\r')"
+      TITLE="${HEAD:-$BASE}"
+    fi
     DEST="$SECTION/$(slugify "$TITLE").md"
     if head -1 "$SRC" | grep -q '^---[[:space:]]*$'; then
       cp "$SRC" "$DEST"                       # source already has front matter

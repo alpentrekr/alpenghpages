@@ -21,7 +21,9 @@ having to look up twice.
     {% endfor %}
     {% for f in site.static_files %}
       {% if f.path contains prefix %}
-        {% assign n = n | plus: 1 %}
+        {% unless f.extname == ".md" or f.extname == ".markdown" %}
+          {% assign n = n | plus: 1 %}
+        {% endunless %}
       {% endif %}
     {% endfor %}
 - **[{{ item.title }}]({{ item.url | relative_url }})**{% if n > 0 %} — {{ n }} item{% if n > 1 %}s{% endif %}{% else %} — empty{% endif %}
