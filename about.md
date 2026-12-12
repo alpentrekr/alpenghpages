@@ -5,9 +5,7 @@ permalink: /about/
 
 # About
 
-`modernmod.net` is a personal knowledgebase — notes and reference material on
-topics I keep needing to look up, written down so I don't have to look them up
-again.
+`modernmod.net` is a personal knowledgebase.
 
 ## What's here
 
