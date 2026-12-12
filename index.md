@@ -4,8 +4,7 @@ title: Home
 
 # Welcome
 
-A personal knowledgebase: notes and reference material on things I keep
-having to look up twice.
+A personal knowledgebase.
 
 ## Sections
 
