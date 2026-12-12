@@ -40,6 +40,32 @@ if ! grep -qE "url: /${SECTION}/" _config.yml; then
   echo "       add it under 'navigation:' first, then re-run." >&2
   exit 1
 fi
+
+# --- sync check: warn if origin has moved ahead ----------------------------
+# Read-only. This never fetches into the working tree, rebases, merges or
+# resets anything — it only tells you the remote diverged and stops.
+if git rev-parse --git-dir >/dev/null 2>&1 && git remote get-url origin >/dev/null 2>&1; then
+  if ! git fetch -q origin 2>/dev/null; then
+    echo "warning: could not reach origin — sync check skipped" >&2
+  else
+    BEHIND="$(git rev-list --count HEAD..origin/main 2>/dev/null || echo 0)"
+    AHEAD="$(git rev-list --count origin/main..HEAD 2>/dev/null || echo 0)"
+
+    if [ "$BEHIND" -gt 0 ]; then
+      echo "refusing to publish: origin/main is $BEHIND commit(s) ahead of this clone." >&2
+      echo "Nothing was written or committed. Reconcile first, then re-run:" >&2
+      echo "    git -C '$REPO_ROOT' pull --rebase origin main" >&2
+      echo "On the remote but not here:" >&2
+      git log --oneline HEAD..origin/main | sed 's/^/    /' >&2
+      exit 1
+    fi
+
+    if [ "$AHEAD" -gt 0 ]; then
+      echo "note: $AHEAD local commit(s) not yet on origin/main — they will be pushed too." >&2
+    fi
+  fi
+fi
+
 [ -d "$SECTION" ] || mkdir -p "$SECTION"
 
 EXT="${SRC##*.}"
